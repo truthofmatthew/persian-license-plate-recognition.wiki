@@ -1,49 +1,56 @@
-### Text Decorators - `text_decorators.py`
+# Persian Text Transformation Workflow Documentation
 
-The `text_decorators.py` module is a utility script in the Automatic License Plate Recognition (ALPR) system designed to handle text manipulation and formatting tasks, particularly focusing on the conversion and cleaning of license plate texts. This module plays a crucial role in ensuring the accuracy and consistency of plate data throughout the application.
+This document outlines the workflow for handling Persian text transformations within the application. These transformations are essential for processing Persian text correctly, considering the unique characteristics of the Persian script and language-specific rules.
 
-## Overview
+## 🔄 Workflow Steps
 
-The script includes functions for processing both English and Persian texts, converting numbers, and determining similarity between strings. It leverages libraries such as `arabic_reshaper` and `bidi.algorithm` for handling Arabic script reshaping and bidirectional text, ensuring correct display and processing of Persian characters.
+### Step 1: Splitting Strings Language-Specific
 
-## Key Functions
+The `split_string_language_specific()` function takes an input string and splits it into a list of characters or words. This function has special handling for Arabic and Persian texts, ensuring that the splitting accounts for the right-to-left script and language-specific nuances.
 
-### `join_elements(s)`
-Concatenates elements of a list into a single string, effectively handling `None` values to avoid inclusion in the final string output.
+```python
+def split_string_language_specific(s, english=False):
+    # Function implementation
+```
 
-### `split_string_language_specific(s, english=False)`
-Splits a string into a list of characters or words with special handling for Arabic and Persian texts, including digit and non-alphanumeric character handling.
+This step is crucial for correctly processing mixed-language texts or texts that include numbers and special characters alongside Persian script.
 
-### `reshape_persian_text(string)`
-Utilizes the `arabic_reshaper` and `bidi.algorithm` libraries to reshape and reorder Persian script for correct display in environments that do not support Arabic text shaping.
+### Step 2: Reshaping Persian Text
 
-### `convert_english_to_persian(license_plate, display=False)`
-Converts English characters and digits in a license plate to their Persian equivalents, with an option to return the result as a display-ready string.
+To ensure Persian text is displayed correctly in environments that do not natively support Arabic script shaping, the `reshape_persian_text()` function transforms the script into its correctly shaped form.
 
-### `convert_persian_to_english(license_plate)`
-Converts Persian characters in a license plate to English equivalents, facilitating processing and storage in systems requiring Latin script.
+```python
+def reshape_persian_text(string):
+    # Function implementation
+```
 
-### `get_license_plate_regex(chosen_item='plateWhole')`
-Retrieves regex patterns for validating and extracting different parts of a license plate, supporting validation of whole plates, numerical parts, or code sections.
+This transformation is necessary for displaying Persian text in UI elements or external systems that may not handle right-to-left text correctly.
 
-### `clean_license_plate_text(plateArray)`
-Cleans and extracts valid license plate text from an input array by applying regex patterns, ensuring standardized plate text format for processing.
+### Step 3: Converting English to Persian Characters
 
-### `convert_persian_numbers(text)`
-Converts Persian numbers to their English equivalents within a string, addressing compatibility issues with systems that only support ASCII digits.
+When dealing with license plates or other texts that may include English characters needing conversion to Persian, the `convert_english_to_persian()` function is used. This function maps English characters and numbers to their Persian equivalents.
 
-### `check_similarity_threshold(a, b)`
-Evaluates the similarity between two strings, returning `True` if they are considered similar by a predefined threshold (e.g., 80% similarity).
+```python
+def convert_english_to_persian(license_plate, display=False):
+    # Function implementation
+```
 
-### `find_longest_common_substring(s1, s2)`
-Identifies the longest common substring between two strings, a utility function used in calculating similarity percentages.
+This conversion is particularly useful for standardizing license plate displays or any textual content requiring a uniform script presentation.
 
-### `calculate_similarity_percentage(s1, s2)`
-Computes the similarity percentage between two strings based on the longest common substring, offering a measure of similarity for decision-making processes.
+### Step 4: Converting Persian to English Characters
 
-### Miscellaneous Functions
-Includes functions for printing string similarity measures, converting strings to ASCII values, and handling lists and strings for specific use cases within the ALPR system.
+Similarly, the `convert_persian_to_english()` function reverses the process, converting Persian script back into English characters. This is especially useful for processing or storing data in systems that require Roman script.
 
-## Conclusion
+```python
+def convert_persian_to_english(license_plate):
+    # Function implementation
+```
 
-The `text_decorators.py` module is integral to the ALPR system's text processing capabilities, ensuring that license plate data is accurately recognized, formatted, and displayed. By addressing the nuances of Persian and English text manipulation, this utility script enhances the system's versatility and effectiveness in handling diverse license plate formats.
+This step ensures flexibility in handling data input and output in different scripts, accommodating various processing and storage needs.
+
+![image](https://github.com/mtkarimi/smart-resident-guard/assets/3770570/612b798f-985c-4b1e-9235-5a65add879f8)
+
+## 🏁 Conclusion
+
+The Persian Text Transformation Workflow is a critical component of the application, ensuring that Persian text is handled accurately and efficiently throughout the system. By correctly splitting, reshaping, and converting text between English and Persian, the application can support a wide range of text processing requirements, making it versatile and user-friendly for both Persian and English-speaking users.
+
